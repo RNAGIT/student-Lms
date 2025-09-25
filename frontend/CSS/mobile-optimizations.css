@@ -1,0 +1,481 @@
+/**
+ * @fileoverview Mobile Optimizations CSS for SCU Student Management System
+ * @author RNAGIT
+ * @version 1.0.0
+ * @description Additional mobile-specific styles and optimizations
+ * @purpose Enhance mobile user experience with touch-friendly interfaces
+ * @features Touch gestures, mobile-specific layouts, performance optimizations
+ */
+
+/* ===== MOBILE-SPECIFIC OPTIMIZATIONS ===== */
+
+/* Touch-friendly button sizes */
+@media (max-width: 768px) {
+    .btn {
+        min-height: 48px;
+        padding: var(--spacing-md) var(--spacing-lg);
+        font-size: var(--font-size-base);
+    }
+    
+    .btn-sm {
+        min-height: 44px;
+        padding: var(--spacing-sm) var(--spacing-md);
+    }
+    
+    .btn-lg {
+        min-height: 52px;
+        padding: var(--spacing-lg) var(--spacing-xl);
+    }
+    
+    /* Touch-friendly form controls */
+    .form-input,
+    .form-select,
+    .form-textarea {
+        min-height: 48px;
+        font-size: 16px; /* Prevents zoom on iOS */
+        padding: var(--spacing-md);
+    }
+    
+    /* Touch-friendly navigation */
+    .nav-link {
+        min-height: 48px;
+        padding: var(--spacing-md) var(--spacing-lg);
+    }
+    
+    /* Touch-friendly search inputs */
+    .search-field,
+    .search-input {
+        min-height: 48px;
+        font-size: 16px;
+    }
+    
+    .search-btn {
+        min-height: 48px;
+        padding: var(--spacing-md) var(--spacing-lg);
+    }
+}
+
+/* ===== MOBILE CHART OPTIMIZATIONS ===== */
+
+@media (max-width: 768px) {
+    .chart-wrapper {
+        min-height: 250px;
+        max-height: 300px;
+        padding: var(--spacing-sm);
+    }
+    
+    .chart-container {
+        padding: var(--spacing-md);
+    }
+    
+    .chart-header {
+        margin-bottom: var(--spacing-md);
+    }
+    
+    .chart-header h3 {
+        font-size: var(--font-size-lg);
+    }
+}
+
+@media (max-width: 480px) {
+    .chart-wrapper {
+        min-height: 200px;
+        max-height: 250px;
+        padding: var(--spacing-xs);
+    }
+    
+    .chart-container {
+        padding: var(--spacing-sm);
+    }
+}
+
+@media (max-width: 360px) {
+    .chart-wrapper {
+        min-height: 180px;
+        max-height: 200px;
+    }
+}
+
+/* ===== MOBILE TABLE OPTIMIZATIONS ===== */
+
+@media (max-width: 768px) {
+    .table-container {
+        border-radius: var(--border-radius-md);
+        overflow-x: auto;
+        -webkit-overflow-scrolling: touch;
+    }
+    
+    .table {
+        min-width: 600px;
+    }
+    
+    .table th,
+    .table td {
+        padding: var(--spacing-sm);
+        font-size: var(--font-size-sm);
+    }
+    
+    /* Make table headers sticky on mobile */
+    .table th {
+        position: sticky;
+        top: 0;
+        background-color: var(--gray-100);
+        z-index: 10;
+    }
+}
+
+/* ===== MOBILE CARD OPTIMIZATIONS ===== */
+
+@media (max-width: 768px) {
+    .student-card {
+        margin-bottom: var(--spacing-md);
+        border-radius: var(--border-radius-md);
+    }
+    
+    .student-header {
+        padding-bottom: var(--spacing-md);
+        border-bottom: 1px solid var(--gray-200);
+    }
+    
+    .student-details {
+        margin-bottom: var(--spacing-md);
+    }
+    
+    .detail-row {
+        margin-bottom: var(--spacing-sm);
+        font-size: var(--font-size-sm);
+    }
+    
+    .detail-row i {
+        margin-right: var(--spacing-sm);
+        width: 14px;
+    }
+}
+
+/* ===== MOBILE FORM OPTIMIZATIONS ===== */
+
+@media (max-width: 768px) {
+    .form-grid {
+        grid-template-columns: 1fr;
+        gap: var(--spacing-md);
+    }
+    
+    .form-group {
+        margin-bottom: var(--spacing-md);
+    }
+    
+    .form-label {
+        font-size: var(--font-size-sm);
+        margin-bottom: var(--spacing-xs);
+    }
+    
+    /* Stack form inputs vertically on mobile */
+    .search-input-group {
+        flex-direction: column;
+        gap: var(--spacing-sm);
+    }
+    
+    .search-field,
+    .search-input,
+    .search-btn {
+        width: 100%;
+        margin-bottom: 0;
+    }
+}
+
+/* ===== MOBILE NAVIGATION OPTIMIZATIONS ===== */
+
+@media (max-width: 768px) {
+    /* Mobile sidebar animations */
+    .sidebar {
+        transform: translateX(-100%);
+        transition: transform var(--transition-normal);
+        will-change: transform;
+    }
+    
+    .sidebar.open {
+        transform: translateX(0);
+    }
+    
+    /* Mobile overlay */
+    .mobile-overlay {
+        display: none;
+        position: fixed;
+        top: 0;
+        left: 0;
+        width: 100%;
+        height: 100%;
+        background-color: rgba(0, 0, 0, 0.5);
+        z-index: 999;
+        backdrop-filter: blur(2px);
+        -webkit-backdrop-filter: blur(2px);
+    }
+    
+    .mobile-overlay.active {
+        display: block;
+        animation: fadeIn var(--transition-fast) ease-in-out;
+    }
+    
+    @keyframes fadeIn {
+        from { opacity: 0; }
+        to { opacity: 1; }
+    }
+    
+    /* Mobile header optimizations */
+    .mobile-header {
+        position: sticky;
+        top: 0;
+        z-index: 998;
+        background: var(--white-color);
+        border-bottom: 1px solid var(--gray-200);
+        box-shadow: var(--shadow-sm);
+    }
+    
+    .mobile-menu-btn {
+        padding: var(--spacing-sm);
+        border-radius: var(--border-radius-md);
+        transition: background-color var(--transition-fast);
+    }
+    
+    .mobile-menu-btn:active {
+        background-color: var(--gray-200);
+        transform: scale(0.95);
+    }
+}
+
+/* ===== MOBILE PERFORMANCE OPTIMIZATIONS ===== */
+
+@media (max-width: 768px) {
+    /* Optimize animations for mobile */
+    .student-card,
+    .btn,
+    .nav-link {
+        transition: transform 0.2s ease-out, box-shadow 0.2s ease-out;
+    }
+    
+    /* Reduce box shadows on mobile for performance */
+    .student-card:hover {
+        box-shadow: var(--shadow-sm);
+        transform: translateY(-1px);
+    }
+    
+    /* Optimize scrolling */
+    .sidebar,
+    .main-content,
+    .results-container {
+        -webkit-overflow-scrolling: touch;
+        scroll-behavior: smooth;
+    }
+    
+    /* Optimize images and icons */
+    .student-avatar,
+    .nav-link i,
+    .btn i {
+        will-change: transform;
+    }
+}
+
+/* ===== MOBILE ACCESSIBILITY ===== */
+
+@media (max-width: 768px) {
+    /* Ensure touch targets are at least 44px */
+    .nav-link,
+    .btn,
+    .form-input,
+    .form-select,
+    .form-textarea,
+    .search-btn,
+    .action-btn {
+        min-height: 44px;
+        min-width: 44px;
+    }
+    
+    /* Improve focus visibility on mobile */
+    .btn:focus,
+    .form-input:focus,
+    .form-select:focus,
+    .form-textarea:focus,
+    .nav-link:focus {
+        outline: 3px solid var(--secondary-color);
+        outline-offset: 2px;
+    }
+    
+    /* Improve contrast for mobile screens */
+    .nav-link {
+        color: rgba(255, 255, 255, 0.9);
+    }
+    
+    .nav-link:hover,
+    .nav-link:focus {
+        color: var(--white-color);
+        background-color: rgba(255, 255, 255, 0.15);
+    }
+}
+
+/* ===== MOBILE LANDSCAPE OPTIMIZATIONS ===== */
+
+@media (max-width: 768px) and (orientation: landscape) {
+    .page-header {
+        padding: var(--spacing-md) var(--spacing-lg);
+    }
+    
+    .header-content h1 {
+        font-size: var(--font-size-xl);
+    }
+    
+    .header-content p {
+        font-size: var(--font-size-sm);
+    }
+    
+    .chart-wrapper {
+        height: 200px;
+    }
+    
+    .form-container,
+    .search-section,
+    .results-section {
+        padding: var(--spacing-md);
+    }
+}
+
+/* ===== MOBILE DARK MODE SUPPORT ===== */
+
+@media (max-width: 768px) and (prefers-color-scheme: dark) {
+    .mobile-header {
+        background-color: var(--gray-800);
+        border-bottom-color: var(--gray-700);
+    }
+    
+    .mobile-header h1 {
+        color: var(--white-color);
+    }
+    
+    .mobile-menu-btn {
+        color: var(--white-color);
+    }
+    
+    .mobile-menu-btn:hover {
+        background-color: var(--gray-700);
+    }
+}
+
+/* ===== MOBILE PRINT OPTIMIZATIONS ===== */
+
+@media print and (max-width: 768px) {
+    .sidebar,
+    .mobile-header,
+    .search-section,
+    .student-actions,
+    .mobile-overlay {
+        display: none !important;
+    }
+    
+    .main-content {
+        margin-left: 0 !important;
+        padding: 0 !important;
+    }
+    
+    .student-card {
+        break-inside: avoid;
+        box-shadow: none;
+        border: 1px solid #000;
+        margin-bottom: var(--spacing-md);
+    }
+    
+    .page-header {
+        background: none !important;
+        color: #000 !important;
+        padding: var(--spacing-md) 0;
+    }
+    
+    .header-content h1 {
+        color: #000 !important;
+    }
+}
+
+/* ===== MOBILE ANIMATION OPTIMIZATIONS ===== */
+
+@media (max-width: 768px) {
+    /* Reduce motion for better performance */
+    @media (prefers-reduced-motion: reduce) {
+        .sidebar,
+        .student-card,
+        .btn,
+        .nav-link,
+        .mobile-overlay {
+            transition: none !important;
+            animation: none !important;
+        }
+    }
+    
+    /* Optimize transform animations */
+    .student-card:hover {
+        transform: translateY(-1px);
+    }
+    
+    .btn:active {
+        transform: scale(0.98);
+    }
+    
+    /* Smooth scrolling for mobile */
+    html {
+        scroll-behavior: smooth;
+    }
+    
+    /* Optimize repaints */
+    .student-avatar,
+    .status-badge,
+    .nav-link i {
+        transform: translateZ(0);
+        backface-visibility: hidden;
+    }
+}
+
+/* ===== MOBILE GESTURE SUPPORT ===== */
+
+@media (max-width: 768px) {
+    /* Swipe gestures for sidebar */
+    .sidebar {
+        touch-action: pan-y;
+    }
+    
+    .main-content {
+        touch-action: pan-x pan-y;
+    }
+    
+    /* Prevent zoom on double tap */
+    .btn,
+    .nav-link,
+    .form-input,
+    .form-select,
+    .form-textarea {
+        touch-action: manipulation;
+    }
+    
+    /* Improve touch feedback */
+    .btn:active,
+    .nav-link:active,
+    .action-btn:active {
+        opacity: 0.8;
+        transform: scale(0.98);
+    }
+}
+
+/* ===== MOBILE SAFE AREA SUPPORT ===== */
+
+@media (max-width: 768px) {
+    /* Support for devices with notches */
+    .mobile-header {
+        padding-left: max(var(--spacing-md), env(safe-area-inset-left));
+        padding-right: max(var(--spacing-md), env(safe-area-inset-right));
+    }
+    
+    .main-content {
+        padding-bottom: max(var(--spacing-md), env(safe-area-inset-bottom));
+    }
+    
+    /* Ensure content doesn't get hidden behind notches */
+    .page-header {
+        padding-top: max(var(--spacing-xl), env(safe-area-inset-top));
+    }
+}

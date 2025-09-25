@@ -1,0 +1,420 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>SCU Student Management System - Home</title>
+    
+    <!-- Professional CSS Framework -->
+    <link rel="stylesheet" href="CSS/professional.css">
+    <link rel="stylesheet" href="CSS/mobile-optimizations.css">
+    
+    <!-- Font Awesome for Icons -->
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0/css/all.min.css">
+    
+    <!-- Chart.js for Analytics -->
+    <script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
+    
+    <!-- jQuery for AJAX -->
+    <script src="https://code.jquery.com/jquery-3.6.0.min.js"></script>
+</head>
+<body>
+    <!-- Mobile Menu Overlay -->
+    <div id="mobile-overlay" class="mobile-overlay"></div>
+    
+    <!-- Sidebar Navigation -->
+    <nav class="sidebar" id="sidebar">
+        <!-- Mobile Header -->
+        <div class="sidebar-mobile-header">
+            <h2><i class="fas fa-graduation-cap"></i> SCU LMS</h2>
+            <button class="close-btn" id="close-sidebar">
+                <i class="fas fa-times"></i>
+            </button>
+        </div>
+        
+        <!-- Navigation Menu -->
+        <ul class="nav-menu">
+            <li class="nav-item active">
+                <a href="HomePage.html" class="nav-link">
+                    <i class="fas fa-home"></i>
+                    <span>Dashboard</span>
+                </a>
+            </li>
+            <li class="nav-item">
+                <a href="InsertStudent.html" class="nav-link">
+                    <i class="fas fa-user-plus"></i>
+                    <span>Add Student</span>
+                </a>
+            </li>
+            <li class="nav-item">
+                <a href="UpdateStudent.html" class="nav-link">
+                    <i class="fas fa-user-edit"></i>
+                    <span>Update Student</span>
+                </a>
+            </li>
+            <li class="nav-item">
+                <a href="DeleteStudents.html" class="nav-link">
+                    <i class="fas fa-user-times"></i>
+                    <span>Remove Student</span>
+                </a>
+            </li>
+            <li class="nav-item">
+                <a href="ExamResults.html" class="nav-link">
+                    <i class="fas fa-chart-bar"></i>
+                    <span>Exam Results</span>
+                </a>
+            </li>
+            <li class="nav-item">
+                <a href="ExamDetails.html" class="nav-link">
+                    <i class="fas fa-clipboard-list"></i>
+                    <span>Add Results</span>
+                </a>
+            </li>
+            <li class="nav-item">
+                <a href="Dashboard.html" class="nav-link">
+                    <i class="fas fa-tachometer-alt"></i>
+                    <span>Analytics</span>
+                </a>
+            </li>
+        </ul>
+        
+        <!-- Sidebar Footer -->
+        <div class="sidebar-footer">
+            <div class="user-info">
+                <i class="fas fa-user-circle"></i>
+                <span>Admin Panel</span>
+            </div>
+        </div>
+    </nav>
+    
+    <!-- Main Content -->
+    <main class="main-content">
+        <!-- Mobile Header -->
+        <header class="mobile-header">
+            <button class="mobile-menu-btn" id="mobile-menu-btn">
+                <i class="fas fa-bars"></i>
+            </button>
+            <h1><i class="fas fa-graduation-cap"></i> SCU Student Management</h1>
+        </header>
+        
+        <!-- Page Header -->
+        <div class="page-header">
+            <div class="header-content">
+                <h1><i class="fas fa-search"></i> Student Search & Management</h1>
+                <p>Search and manage student records in the SCU database</p>
+            </div>
+        </div>
+        
+        <!-- Search Section -->
+        <div class="search-section">
+            <div class="search-container">
+                <div class="search-box">
+                    <div class="search-input-group">
+                        <select id="searchField" class="search-field">
+                            <option value="sid">Student ID</option>
+                            <option value="firstName">First Name</option>
+                            <option value="lastName">Last Name</option>
+                            <option value="email">Email</option>
+                            <option value="course">Course</option>
+                        </select>
+                        <input type="text" id="searchValue" class="search-input" placeholder="Enter search value...">
+                        <button id="searchBtn" class="search-btn">
+                            <i class="fas fa-search"></i>
+                            Search
+                        </button>
+                    </div>
+                </div>
+                
+                <div class="quick-actions">
+                    <button class="action-btn primary" onclick="showAllStudents()">
+                        <i class="fas fa-list"></i>
+                        Show All Students
+                    </button>
+                    <button class="action-btn secondary" onclick="clearResults()">
+                        <i class="fas fa-eraser"></i>
+                        Clear Results
+                    </button>
+                </div>
+            </div>
+        </div>
+        
+        <!-- Results Section -->
+        <div class="results-section">
+            <div class="results-header">
+                <h2><i class="fas fa-users"></i> Search Results</h2>
+                <div class="results-count">
+                    <span id="resultsCount">0</span> students found
+                </div>
+            </div>
+            
+            <div class="results-container">
+                <div id="resultsContent" class="results-content">
+                    <div class="empty-state">
+                        <i class="fas fa-search"></i>
+                        <h3>No Search Performed</h3>
+                        <p>Use the search form above to find students or click "Show All Students" to view all records.</p>
+                    </div>
+                </div>
+            </div>
+        </div>
+        
+        <!-- Loading Indicator -->
+        <div id="loadingIndicator" class="loading-indicator" style="display: none;">
+            <div class="loading-spinner"></div>
+            <p>Loading...</p>
+        </div>
+        
+        <!-- Error Messages -->
+        <div id="errorMessage" class="error-message" style="display: none;">
+            <i class="fas fa-exclamation-triangle"></i>
+            <span id="errorText"></span>
+        </div>
+        
+        <!-- Success Messages -->
+        <div id="successMessage" class="success-message" style="display: none;">
+            <i class="fas fa-check-circle"></i>
+            <span id="successText"></span>
+        </div>
+    </main>
+    
+    <!-- JavaScript Files -->
+    <script src="JavaScript/mobile-menu.js"></script>
+    <script>
+        // Student Search and Management JavaScript
+        
+        // API Configuration
+        const API_BASE_URL = 'http://localhost:3000';
+        
+        // DOM Elements
+        const searchField = document.getElementById('searchField');
+        const searchValue = document.getElementById('searchValue');
+        const searchBtn = document.getElementById('searchBtn');
+        const resultsContent = document.getElementById('resultsContent');
+        const resultsCount = document.getElementById('resultsCount');
+        const loadingIndicator = document.getElementById('loadingIndicator');
+        const errorMessage = document.getElementById('errorMessage');
+        const successMessage = document.getElementById('successMessage');
+        
+        // Event Listeners
+        searchBtn.addEventListener('click', performSearch);
+        searchValue.addEventListener('keypress', function(e) {
+            if (e.key === 'Enter') {
+                performSearch();
+            }
+        });
+        
+        // Search Functions
+        async function performSearch() {
+            const field = searchField.value;
+            const value = searchValue.value.trim();
+            
+            if (!value) {
+                showError('Please enter a search value');
+                return;
+            }
+            
+            showLoading();
+            hideMessages();
+            
+            try {
+                let response;
+                
+                if (field === 'sid') {
+                    // Search by student ID (direct ID lookup)
+                    response = await fetch(`${API_BASE_URL}/students/${value}`);
+                    if (response.ok) {
+                        const student = await response.json();
+                        displayResults([student.data]);
+                    } else {
+                        displayResults([]);
+                    }
+                } else {
+                    // Search by other fields
+                    response = await fetch(`${API_BASE_URL}/students/search/${field}/${value}`);
+                    const data = await response.json();
+                    displayResults(data.data || []);
+                }
+                
+                hideLoading();
+                
+            } catch (error) {
+                console.error('Search error:', error);
+                hideLoading();
+                showError('Failed to perform search. Please check your connection.');
+            }
+        }
+        
+        async function showAllStudents() {
+            showLoading();
+            hideMessages();
+            
+            try {
+                const response = await fetch(`${API_BASE_URL}/students`);
+                const data = await response.json();
+                displayResults(data.data || []);
+                hideLoading();
+                
+            } catch (error) {
+                console.error('Error fetching all students:', error);
+                hideLoading();
+                showError('Failed to fetch students. Please check your connection.');
+            }
+        }
+        
+        function clearResults() {
+            resultsContent.innerHTML = `
+                <div class="empty-state">
+                    <i class="fas fa-search"></i>
+                    <h3>No Search Performed</h3>
+                    <p>Use the search form above to find students or click "Show All Students" to view all records.</p>
+                </div>
+            `;
+            resultsCount.textContent = '0';
+            searchValue.value = '';
+            hideMessages();
+        }
+        
+        function displayResults(students) {
+            const count = students.length;
+            resultsCount.textContent = count;
+            
+            if (count === 0) {
+                resultsContent.innerHTML = `
+                    <div class="empty-state">
+                        <i class="fas fa-user-slash"></i>
+                        <h3>No Students Found</h3>
+                        <p>No students match your search criteria. Try different search terms.</p>
+                    </div>
+                `;
+                return;
+            }
+            
+            const resultsHTML = students.map(student => `
+                <div class="student-card">
+                    <div class="student-header">
+                        <div class="student-avatar">
+                            <i class="fas fa-user"></i>
+                        </div>
+                        <div class="student-info">
+                            <h3>${student.firstName} ${student.lastName}</h3>
+                            <p class="student-id">ID: ${student.sid}</p>
+                        </div>
+                        <div class="student-status">
+                            <span class="status-badge ${student.status}">${student.status}</span>
+                        </div>
+                    </div>
+                    
+                    <div class="student-details">
+                        <div class="detail-row">
+                            <i class="fas fa-envelope"></i>
+                            <span>${student.email}</span>
+                        </div>
+                        <div class="detail-row">
+                            <i class="fas fa-phone"></i>
+                            <span>${student.phone}</span>
+                        </div>
+                        <div class="detail-row">
+                            <i class="fas fa-graduation-cap"></i>
+                            <span>${student.course}</span>
+                        </div>
+                        <div class="detail-row">
+                            <i class="fas fa-calendar"></i>
+                            <span>Enrolled: ${new Date(student.enrollmentDate).toLocaleDateString()}</span>
+                        </div>
+                    </div>
+                    
+                    <div class="student-actions">
+                        <button class="btn btn-primary" onclick="viewStudentDetails('${student._id}')">
+                            <i class="fas fa-eye"></i>
+                            View Details
+                        </button>
+                        <button class="btn btn-secondary" onclick="editStudent('${student._id}')">
+                            <i class="fas fa-edit"></i>
+                            Edit
+                        </button>
+                        <button class="btn btn-danger" onclick="deleteStudent('${student._id}', '${student.firstName} ${student.lastName}')">
+                            <i class="fas fa-trash"></i>
+                            Delete
+                        </button>
+                    </div>
+                </div>
+            `).join('');
+            
+            resultsContent.innerHTML = resultsHTML;
+        }
+        
+        function viewStudentDetails(studentId) {
+            // Navigate to student details page or show modal
+            showSuccess('Viewing student details...');
+        }
+        
+        function editStudent(studentId) {
+            // Navigate to edit student page
+            window.location.href = `UpdateStudent.html?id=${studentId}`;
+        }
+        
+        async function deleteStudent(studentId, studentName) {
+            if (!confirm(`Are you sure you want to delete ${studentName}? This action cannot be undone.`)) {
+                return;
+            }
+            
+            try {
+                const response = await fetch(`${API_BASE_URL}/students/${studentId}`, {
+                    method: 'DELETE'
+                });
+                
+                if (response.ok) {
+                    showSuccess(`${studentName} has been deleted successfully.`);
+                    // Refresh the current search
+                    if (searchValue.value.trim()) {
+                        performSearch();
+                    } else {
+                        showAllStudents();
+                    }
+                } else {
+                    showError('Failed to delete student.');
+                }
+                
+            } catch (error) {
+                console.error('Delete error:', error);
+                showError('Failed to delete student. Please check your connection.');
+            }
+        }
+        
+        // Utility Functions
+        function showLoading() {
+            loadingIndicator.style.display = 'block';
+        }
+        
+        function hideLoading() {
+            loadingIndicator.style.display = 'none';
+        }
+        
+        function showError(message) {
+            errorMessage.style.display = 'block';
+            document.getElementById('errorText').textContent = message;
+            setTimeout(() => {
+                errorMessage.style.display = 'none';
+            }, 5000);
+        }
+        
+        function showSuccess(message) {
+            successMessage.style.display = 'block';
+            document.getElementById('successText').textContent = message;
+            setTimeout(() => {
+                successMessage.style.display = 'none';
+            }, 3000);
+        }
+        
+        function hideMessages() {
+            errorMessage.style.display = 'none';
+            successMessage.style.display = 'none';
+        }
+        
+        // Initialize page
+        document.addEventListener('DOMContentLoaded', function() {
+            console.log('SCU Student Management System - Home Page Loaded');
+        });
+    </script>
+</body>
+</html>

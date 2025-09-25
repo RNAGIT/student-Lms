@@ -1,0 +1,60 @@
+{
+  "name": "student-lms",
+  "version": "1.0.0",
+  "description": "A comprehensive, professional student management system for SCU with modern web technologies, mobile-responsive design, RESTful API, MongoDB Atlas integration, and complete CRUD operations.",
+  "main": "backend/index.js",
+  "scripts": {
+    "start": "node backend/index.js",
+    "dev": "nodemon backend/index.js",
+    "server": "node backend/index.js",
+    "frontend": "node frontend/server.js",
+    "db:setup": "node database/database-setup.js",
+    "start:full": "concurrently \"npm run server\" \"npm run frontend\"",
+    "test": "echo \"Error: no test specified\" && exit 1",
+    "lint": "echo \"Linting not configured\"",
+    "format": "echo \"Formatting not configured\"",
+    "docs": "echo \"Documentation generation not configured\""
+  },
+  "keywords": [
+    "student-management",
+    "education",
+    "university",
+    "scu",
+    "nodejs",
+    "express",
+    "mongodb",
+    "responsive",
+    "mobile-first",
+    "dashboard",
+    "academic-management",
+    "lms",
+    "learning-management-system"
+  ],
+  "author": "RNAGIT",
+  "contributors": [
+    "SCU Development Team"
+  ],
+  "license": "MIT",
+  "repository": {
+    "type": "git",
+    "url": "https://github.com/RNAGIT/student-Lms.git"
+  },
+  "bugs": {
+    "url": "https://github.com/RNAGIT/student-Lms/issues"
+  },
+  "homepage": "https://github.com/RNAGIT/student-Lms#readme",
+  "engines": {
+    "node": ">=14.0.0",
+    "npm": ">=6.0.0"
+  },
+  "dependencies": {
+    "express": "^4.18.2",
+    "mongoose": "^8.0.3",
+    "cors": "^2.8.5",
+    "dotenv": "^17.2.2"
+  },
+  "devDependencies": {
+    "nodemon": "^3.0.2",
+    "concurrently": "^8.2.2"
+  }
+}

@@ -1,0 +1,702 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Analytics Dashboard - SCU Student Management System</title>
+    
+    <!-- Professional CSS Framework -->
+    <link rel="stylesheet" href="CSS/professional.css">
+    <link rel="stylesheet" href="CSS/mobile-optimizations.css">
+    
+    <!-- Font Awesome for Icons -->
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0/css/all.min.css">
+    
+    <!-- Chart.js for Analytics -->
+    <script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
+    
+    <!-- jQuery for AJAX -->
+    <script src="https://code.jquery.com/jquery-3.6.0.min.js"></script>
+</head>
+<body>
+    <!-- Mobile Menu Overlay -->
+    <div id="mobile-overlay" class="mobile-overlay"></div>
+    
+    <!-- Sidebar Navigation -->
+    <nav class="sidebar" id="sidebar">
+        <!-- Mobile Header -->
+        <div class="sidebar-mobile-header">
+            <h2><i class="fas fa-graduation-cap"></i> SCU LMS</h2>
+            <button class="close-btn" id="close-sidebar">
+                <i class="fas fa-times"></i>
+            </button>
+        </div>
+        
+        <!-- Navigation Menu -->
+        <ul class="nav-menu">
+            <li class="nav-item">
+                <a href="HomePage.html" class="nav-link">
+                    <i class="fas fa-home"></i>
+                    <span>Dashboard</span>
+                </a>
+            </li>
+            <li class="nav-item">
+                <a href="InsertStudent.html" class="nav-link">
+                    <i class="fas fa-user-plus"></i>
+                    <span>Add Student</span>
+                </a>
+            </li>
+            <li class="nav-item">
+                <a href="UpdateStudent.html" class="nav-link">
+                    <i class="fas fa-user-edit"></i>
+                    <span>Update Student</span>
+                </a>
+            </li>
+            <li class="nav-item">
+                <a href="DeleteStudents.html" class="nav-link">
+                    <i class="fas fa-user-times"></i>
+                    <span>Remove Student</span>
+                </a>
+            </li>
+            <li class="nav-item">
+                <a href="ExamResults.html" class="nav-link">
+                    <i class="fas fa-chart-bar"></i>
+                    <span>Exam Results</span>
+                </a>
+            </li>
+            <li class="nav-item">
+                <a href="ExamDetails.html" class="nav-link">
+                    <i class="fas fa-clipboard-list"></i>
+                    <span>Add Results</span>
+                </a>
+            </li>
+            <li class="nav-item active">
+                <a href="Dashboard.html" class="nav-link">
+                    <i class="fas fa-tachometer-alt"></i>
+                    <span>Analytics</span>
+                </a>
+            </li>
+        </ul>
+        
+        <!-- Sidebar Footer -->
+        <div class="sidebar-footer">
+            <div class="user-info">
+                <i class="fas fa-user-circle"></i>
+                <span>Admin Panel</span>
+            </div>
+        </div>
+    </nav>
+    
+    <!-- Main Content -->
+    <main class="main-content">
+        <!-- Mobile Header -->
+        <header class="mobile-header">
+            <button class="mobile-menu-btn" id="mobile-menu-btn">
+                <i class="fas fa-bars"></i>
+            </button>
+            <h1><i class="fas fa-tachometer-alt"></i> Analytics Dashboard</h1>
+        </header>
+        
+        <!-- Page Header -->
+        <div class="page-header">
+            <div class="header-content">
+                <h1><i class="fas fa-tachometer-alt"></i> Analytics Dashboard</h1>
+                <p>Comprehensive insights and analytics for student performance and system metrics</p>
+            </div>
+        </div>
+        
+        <!-- Statistics Cards -->
+        <div class="stats-grid">
+            <div class="stat-card">
+                <div class="stat-icon">
+                    <i class="fas fa-users"></i>
+                </div>
+                <div class="stat-content">
+                    <h3 id="totalStudents">-</h3>
+                    <p>Total Students</p>
+                </div>
+            </div>
+            
+            <div class="stat-card">
+                <div class="stat-icon">
+                    <i class="fas fa-user-check"></i>
+                </div>
+                <div class="stat-content">
+                    <h3 id="activeStudents">-</h3>
+                    <p>Active Students</p>
+                </div>
+            </div>
+            
+            <div class="stat-card">
+                <div class="stat-icon">
+                    <i class="fas fa-graduation-cap"></i>
+                </div>
+                <div class="stat-content">
+                    <h3 id="totalCourses">-</h3>
+                    <p>Total Courses</p>
+                </div>
+            </div>
+            
+            <div class="stat-card">
+                <div class="stat-icon">
+                    <i class="fas fa-chart-line"></i>
+                </div>
+                <div class="stat-content">
+                    <h3 id="avgGPA">-</h3>
+                    <p>Average GPA</p>
+                </div>
+            </div>
+        </div>
+        
+        <!-- Charts Section -->
+        <div class="charts-grid">
+            <!-- Student Distribution Chart -->
+            <div class="chart-container">
+                <div class="chart-header">
+                    <h3><i class="fas fa-chart-pie"></i> Student Distribution by Course</h3>
+                </div>
+                <div class="chart-wrapper">
+                    <canvas id="courseDistributionChart"></canvas>
+                </div>
+            </div>
+            
+            <!-- Academic Performance Trends -->
+            <div class="chart-container">
+                <div class="chart-header">
+                    <h3><i class="fas fa-chart-line"></i> Academic Performance Trends</h3>
+                </div>
+                <div class="chart-wrapper">
+                    <canvas id="performanceChart"></canvas>
+                </div>
+            </div>
+        </div>
+        
+        <!-- Recent Activity -->
+        <div class="activity-section">
+            <div class="activity-container">
+                <div class="activity-header">
+                    <h2><i class="fas fa-clock"></i> Recent Activity</h2>
+                    <button class="btn btn-secondary btn-sm" onclick="refreshData()">
+                        <i class="fas fa-sync-alt"></i>
+                        Refresh
+                    </button>
+                </div>
+                
+                <div class="activity-content">
+                    <div id="activityList" class="activity-list">
+                        <div class="loading-placeholder">
+                            <div class="loading-spinner"></div>
+                            <p>Loading recent activity...</p>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+        
+        <!-- Loading Indicator -->
+        <div id="loadingIndicator" class="loading-indicator" style="display: none;">
+            <div class="loading-spinner"></div>
+            <p>Loading dashboard data...</p>
+        </div>
+        
+        <!-- Error Messages -->
+        <div id="errorMessage" class="error-message" style="display: none;">
+            <i class="fas fa-exclamation-triangle"></i>
+            <span id="errorText"></span>
+        </div>
+    </main>
+    
+    <!-- JavaScript Files -->
+    <script src="JavaScript/mobile-menu.js"></script>
+    <script>
+        // Analytics Dashboard JavaScript
+        
+        // API Configuration
+        const API_BASE_URL = 'http://localhost:3000';
+        
+        // Global variables for charts
+        let courseDistributionChart = null;
+        let performanceChart = null;
+        
+        // DOM Elements
+        const loadingIndicator = document.getElementById('loadingIndicator');
+        const errorMessage = document.getElementById('errorMessage');
+        
+        // Statistics elements
+        const totalStudentsEl = document.getElementById('totalStudents');
+        const activeStudentsEl = document.getElementById('activeStudents');
+        const totalCoursesEl = document.getElementById('totalCourses');
+        const avgGPAEl = document.getElementById('avgGPA');
+        
+        // Initialize dashboard
+        document.addEventListener('DOMContentLoaded', function() {
+            console.log('Analytics Dashboard initialized');
+            loadDashboardData();
+        });
+        
+        // Load all dashboard data
+        async function loadDashboardData() {
+            showLoading();
+            
+            try {
+                // Load data in parallel
+                const [studentsData, resultsData, subjectsData] = await Promise.all([
+                    fetchStudents(),
+                    fetchResults(),
+                    fetchSubjects()
+                ]);
+                
+                // Update statistics
+                updateStatistics(studentsData, resultsData, subjectsData);
+                
+                // Initialize charts
+                initializeCharts(studentsData, resultsData);
+                
+                // Load recent activity
+                loadRecentActivity(studentsData);
+                
+                hideLoading();
+                
+            } catch (error) {
+                console.error('Dashboard loading error:', error);
+                hideLoading();
+                showError('Failed to load dashboard data. Please check your connection.');
+            }
+        }
+        
+        // Fetch students data
+        async function fetchStudents() {
+            const response = await fetch(`${API_BASE_URL}/students`);
+            const data = await response.json();
+            return data.data || [];
+        }
+        
+        // Fetch results data
+        async function fetchResults() {
+            const response = await fetch(`${API_BASE_URL}/results`);
+            const data = await response.json();
+            return data.data || [];
+        }
+        
+        // Fetch subjects data
+        async function fetchSubjects() {
+            const response = await fetch(`${API_BASE_URL}/subjects`);
+            const data = await response.json();
+            return data.data || [];
+        }
+        
+        // Update statistics cards
+        function updateStatistics(students, results, subjects) {
+            // Total students
+            totalStudentsEl.textContent = students.length;
+            
+            // Active students
+            const activeStudents = students.filter(s => s.status === 'active').length;
+            activeStudentsEl.textContent = activeStudents;
+            
+            // Total courses (unique courses from students)
+            const uniqueCourses = [...new Set(students.map(s => s.course))].length;
+            totalCoursesEl.textContent = uniqueCourses;
+            
+            // Average GPA (from results)
+            if (results.length > 0) {
+                const avgGPA = results.reduce((sum, r) => sum + (r.gpa || 0), 0) / results.length;
+                avgGPAEl.textContent = avgGPA.toFixed(2);
+            } else {
+                avgGPAEl.textContent = 'N/A';
+            }
+        }
+        
+        // Initialize charts
+        function initializeCharts(students, results) {
+            initializeCourseDistributionChart(students);
+            initializePerformanceChart(results);
+        }
+        
+        // Initialize course distribution chart
+        function initializeCourseDistributionChart(students) {
+            const ctx = document.getElementById('courseDistributionChart').getContext('2d');
+            
+            // Calculate course distribution
+            const courseCount = {};
+            students.forEach(student => {
+                courseCount[student.course] = (courseCount[student.course] || 0) + 1;
+            });
+            
+            const labels = Object.keys(courseCount);
+            const data = Object.values(courseCount);
+            const colors = [
+                '#3498db', '#e74c3c', '#2ecc71', '#f39c12', '#9b59b6',
+                '#1abc9c', '#34495e', '#e67e22', '#95a5a6', '#f1c40f'
+            ];
+            
+            courseDistributionChart = new Chart(ctx, {
+                type: 'doughnut',
+                data: {
+                    labels: labels,
+                    datasets: [{
+                        data: data,
+                        backgroundColor: colors.slice(0, labels.length),
+                        borderWidth: 2,
+                        borderColor: '#ffffff'
+                    }]
+                },
+                options: {
+                    responsive: true,
+                    maintainAspectRatio: false,
+                    plugins: {
+                        legend: {
+                            position: 'bottom',
+                            labels: {
+                                padding: 20,
+                                usePointStyle: true
+                            }
+                        },
+                        tooltip: {
+                            callbacks: {
+                                label: function(context) {
+                                    const total = context.dataset.data.reduce((a, b) => a + b, 0);
+                                    const percentage = ((context.parsed / total) * 100).toFixed(1);
+                                    return `${context.label}: ${context.parsed} students (${percentage}%)`;
+                                }
+                            }
+                        }
+                    }
+                }
+            });
+        }
+        
+        // Initialize performance chart
+        function initializePerformanceChart(results) {
+            const ctx = document.getElementById('performanceChart').getContext('2d');
+            
+            // Group results by subject
+            const subjectPerformance = {};
+            results.forEach(result => {
+                if (!subjectPerformance[result.subject]) {
+                    subjectPerformance[result.subject] = [];
+                }
+                subjectPerformance[result.subject].push(result.percentage || 0);
+            });
+            
+            // Calculate average performance by subject
+            const labels = Object.keys(subjectPerformance);
+            const data = labels.map(subject => {
+                const scores = subjectPerformance[subject];
+                return scores.reduce((sum, score) => sum + score, 0) / scores.length;
+            });
+            
+            performanceChart = new Chart(ctx, {
+                type: 'bar',
+                data: {
+                    labels: labels,
+                    datasets: [{
+                        label: 'Average Performance (%)',
+                        data: data,
+                        backgroundColor: 'rgba(52, 152, 219, 0.8)',
+                        borderColor: 'rgba(52, 152, 219, 1)',
+                        borderWidth: 2,
+                        borderRadius: 4,
+                        borderSkipped: false
+                    }]
+                },
+                options: {
+                    responsive: true,
+                    maintainAspectRatio: false,
+                    plugins: {
+                        legend: {
+                            display: false
+                        },
+                        tooltip: {
+                            callbacks: {
+                                label: function(context) {
+                                    return `Average: ${context.parsed.y.toFixed(1)}%`;
+                                }
+                            }
+                        }
+                    },
+                    scales: {
+                        y: {
+                            beginAtZero: true,
+                            max: 100,
+                            ticks: {
+                                callback: function(value) {
+                                    return value + '%';
+                                }
+                            }
+                        }
+                    }
+                }
+            });
+        }
+        
+        // Load recent activity
+        function loadRecentActivity(students) {
+            const activityList = document.getElementById('activityList');
+            
+            // Sort students by enrollment date (most recent first)
+            const recentStudents = students
+                .sort((a, b) => new Date(b.enrollmentDate) - new Date(a.enrollmentDate))
+                .slice(0, 5);
+            
+            if (recentStudents.length === 0) {
+                activityList.innerHTML = `
+                    <div class="empty-state">
+                        <i class="fas fa-inbox"></i>
+                        <h3>No Recent Activity</h3>
+                        <p>No students have been registered recently.</p>
+                    </div>
+                `;
+                return;
+            }
+            
+            const activityHTML = recentStudents.map(student => `
+                <div class="activity-item">
+                    <div class="activity-icon">
+                        <i class="fas fa-user-plus"></i>
+                    </div>
+                    <div class="activity-content">
+                        <h4>${student.firstName} ${student.lastName} registered</h4>
+                        <p>Student ID: ${student.sid} | Course: ${student.course}</p>
+                        <span class="activity-time">${formatDate(student.enrollmentDate)}</span>
+                    </div>
+                    <div class="activity-status">
+                        <span class="status-badge ${student.status}">${student.status}</span>
+                    </div>
+                </div>
+            `).join('');
+            
+            activityList.innerHTML = activityHTML;
+        }
+        
+        // Refresh data
+        function refreshData() {
+            loadDashboardData();
+        }
+        
+        // Format date for display
+        function formatDate(dateString) {
+            const date = new Date(dateString);
+            return date.toLocaleDateString('en-US', {
+                year: 'numeric',
+                month: 'short',
+                day: 'numeric',
+                hour: '2-digit',
+                minute: '2-digit'
+            });
+        }
+        
+        // Utility Functions
+        function showLoading() {
+            loadingIndicator.style.display = 'block';
+        }
+        
+        function hideLoading() {
+            loadingIndicator.style.display = 'none';
+        }
+        
+        function showError(message) {
+            errorMessage.style.display = 'block';
+            document.getElementById('errorText').textContent = message;
+            setTimeout(() => {
+                errorMessage.style.display = 'none';
+            }, 5000);
+        }
+        
+        // Handle window resize for charts
+        window.addEventListener('resize', function() {
+            if (courseDistributionChart) {
+                courseDistributionChart.resize();
+            }
+            if (performanceChart) {
+                performanceChart.resize();
+            }
+        });
+    </script>
+    
+    <!-- Additional CSS for Dashboard -->
+    <style>
+        .stats-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+            gap: var(--spacing-lg);
+            margin-bottom: var(--spacing-xl);
+        }
+        
+        .stat-card {
+            background: var(--white-color);
+            border-radius: var(--border-radius-lg);
+            padding: var(--spacing-xl);
+            box-shadow: var(--shadow-md);
+            display: flex;
+            align-items: center;
+            transition: all var(--transition-fast);
+        }
+        
+        .stat-card:hover {
+            transform: translateY(-2px);
+            box-shadow: var(--shadow-lg);
+        }
+        
+        .stat-icon {
+            width: 60px;
+            height: 60px;
+            border-radius: 50%;
+            background: linear-gradient(135deg, var(--secondary-color), var(--primary-color));
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            margin-right: var(--spacing-lg);
+            color: var(--white-color);
+            font-size: var(--font-size-xl);
+        }
+        
+        .stat-content h3 {
+            margin: 0 0 var(--spacing-xs) 0;
+            font-size: var(--font-size-3xl);
+            color: var(--primary-color);
+        }
+        
+        .stat-content p {
+            margin: 0;
+            color: var(--gray-600);
+            font-weight: 500;
+        }
+        
+        .charts-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(400px, 1fr));
+            gap: var(--spacing-xl);
+            margin-bottom: var(--spacing-xl);
+        }
+        
+        .activity-section {
+            background: var(--white-color);
+            border-radius: var(--border-radius-lg);
+            padding: var(--spacing-xl);
+            box-shadow: var(--shadow-md);
+        }
+        
+        .activity-header {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            margin-bottom: var(--spacing-lg);
+            padding-bottom: var(--spacing-md);
+            border-bottom: 2px solid var(--gray-200);
+        }
+        
+        .activity-header h2 {
+            margin: 0;
+            color: var(--primary-color);
+            display: flex;
+            align-items: center;
+        }
+        
+        .activity-header h2 i {
+            margin-right: var(--spacing-sm);
+        }
+        
+        .activity-item {
+            display: flex;
+            align-items: center;
+            padding: var(--spacing-md);
+            border-bottom: 1px solid var(--gray-200);
+            transition: background-color var(--transition-fast);
+        }
+        
+        .activity-item:last-child {
+            border-bottom: none;
+        }
+        
+        .activity-item:hover {
+            background-color: var(--gray-50);
+        }
+        
+        .activity-icon {
+            width: 40px;
+            height: 40px;
+            border-radius: 50%;
+            background: var(--secondary-color);
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            margin-right: var(--spacing-md);
+            color: var(--white-color);
+        }
+        
+        .activity-content {
+            flex: 1;
+        }
+        
+        .activity-content h4 {
+            margin: 0 0 var(--spacing-xs) 0;
+            color: var(--primary-color);
+            font-size: var(--font-size-base);
+        }
+        
+        .activity-content p {
+            margin: 0 0 var(--spacing-xs) 0;
+            color: var(--gray-600);
+            font-size: var(--font-size-sm);
+        }
+        
+        .activity-time {
+            color: var(--gray-500);
+            font-size: var(--font-size-xs);
+        }
+        
+        .activity-status {
+            margin-left: var(--spacing-md);
+        }
+        
+        .loading-placeholder {
+            text-align: center;
+            padding: var(--spacing-xl);
+            color: var(--gray-600);
+        }
+        
+        @media (max-width: 768px) {
+            .stats-grid {
+                grid-template-columns: 1fr;
+                gap: var(--spacing-md);
+            }
+            
+            .stat-card {
+                padding: var(--spacing-lg);
+            }
+            
+            .charts-grid {
+                grid-template-columns: 1fr;
+                gap: var(--spacing-lg);
+            }
+            
+            .activity-section {
+                padding: var(--spacing-lg);
+            }
+            
+            .activity-header {
+                flex-direction: column;
+                align-items: flex-start;
+                gap: var(--spacing-md);
+            }
+            
+            .activity-item {
+                flex-direction: column;
+                align-items: flex-start;
+                text-align: left;
+            }
+            
+            .activity-icon {
+                margin-bottom: var(--spacing-sm);
+                margin-right: 0;
+            }
+            
+            .activity-status {
+                margin-left: 0;
+                margin-top: var(--spacing-sm);
+            }
+        }
+    </style>
+</body>
+</html>
