@@ -211,8 +211,10 @@
     <script>
         // Analytics Dashboard JavaScript
         
-        // API Configuration
-        const API_BASE_URL = 'http://localhost:3000';
+        // API Configuration - Auto-detect environment
+        const API_BASE_URL = window.location.hostname === 'localhost' 
+            ? 'http://localhost:3000' 
+            : '/api';
         
         // Global variables for charts
         let courseDistributionChart = null;

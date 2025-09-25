@@ -10,6 +10,8 @@
     "frontend": "node frontend/server.js",
     "db:setup": "node database/database-setup.js",
     "start:full": "concurrently \"npm run server\" \"npm run frontend\"",
+    "vercel-build": "echo 'Build completed'",
+    "vercel-dev": "vercel dev",
     "test": "echo \"Error: no test specified\" && exit 1",
     "lint": "echo \"Linting not configured\"",
     "format": "echo \"Formatting not configured\"",
